@@ -1,0 +1,613 @@
+{
+  "app": {
+    "name": "AquaGrid",
+    "city": "Jabalpur",
+    "tagline": "Water disruption decision-support for Jabalpur",
+    "demoBadge": "Demo",
+    "loading": "Loading Jabalpur dataset…",
+    "loadError": "Could not load dataset.",
+    "retry": "Retry",
+    "lastRefresh": "Data refreshed",
+    "noTelemetryNotice": "No live pipe sensors or SCADA connected. Statuses reflect dated public reports and modeled outputs only.",
+    "safetyDisclaimer": "AquaGrid never confirms live tap supply and never certifies water safe to drink."
+  },
+  "roles": {
+    "citizen": "Citizen",
+    "admin": "Admin",
+    "adminDemo": "Admin (Demo)",
+    "switchWorkspace": "Workspace mode"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language",
+    "en": "EN",
+    "enFull": "English",
+    "hi": "हिन्दी"
+  },
+  "sidebar": {
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "account": "Sign In / Account",
+    "demoActive": "Demo Mode"
+  },
+  "status": {
+    "reported": "Disruption Reported",
+    "unconfirmed": "Restoration Expected, Unconfirmed",
+    "unconfirmedShort": "Unconfirmed",
+    "restored": "Restored",
+    "no_recent_report": "No Recent Report",
+    "simulated": "Simulated",
+    "noReportHint": "Absence of a report never guarantees live water flow."
+  },
+  "provenance": {
+    "label": "Provenance",
+    "VERIFIED_PUBLIC": {
+      "short": "VERIFIED PUBLIC",
+      "desc": "Facts grounded directly in cited public news reports or official notices."
+    },
+    "PUBLIC_OLD": {
+      "short": "PUBLIC OLD",
+      "desc": "Publicly reported information older than the active reporting window."
+    },
+    "USER_ENTERED": {
+      "short": "USER ENTERED",
+      "desc": "Entered locally by the user on this device; not externally verified."
+    },
+    "SYNTHETIC": {
+      "short": "SYNTHETIC",
+      "desc": "Illustrative planning parameter (capacity, population, priority weight, or edge) created for decision-support modeling."
+    },
+    "MODEL_OUTPUT": {
+      "short": "MODEL OUTPUT",
+      "desc": "Computed deterministically by AquaGrid's simulation, allocation, or risk engines."
+    }
+  },
+  "stale": {
+    "title": "Dataset may be stale",
+    "body": "Last successful refresh was more than 36 hours ago. Review timestamps and external source links before acting.",
+    "lastChecked": "Last refresh"
+  },
+  "citation": {
+    "source": "Source",
+    "published": "Published",
+    "lastChecked": "Last reported",
+    "openSource": "Read source"
+  },
+  "nav": {
+    "home": "Home",
+    "map": "Map",
+    "alerts": "Alerts",
+    "report": "Report",
+    "calculator": "Calculator",
+    "simulator": "Simulator",
+    "allocation": "Allocation",
+    "analytics": "Analytics"
+  },
+  "landing": {
+    "kicker": "Jabalpur · Municipal & Cantonment Water Decision Support",
+    "heroTitle": "Clear visibility during water supply disruptions.",
+    "heroSubtitle": "Dated public incident tracking, upstream dependency mapping, household reserve planning, and transparent tanker allocation for Jabalpur, Madhya Pradesh.",
+    "title": "Choose your workspace",
+    "subtitle": "Every screen labels what is verified from public reports, what is synthetic planning data, and what is computed by model.",
+    "citizenTitle": "Citizen Mode",
+    "citizenDesc": "Check your locality's reported status, inspect which treatment plant and tank feed it, estimate household storage needs, and save local issue notes on your device.",
+    "citizenPoints": [
+      "Full-bleed interactive Jabalpur status map",
+      "Upstream plant → tank → locality explanation",
+      "Household emergency water calculator",
+      "Local device-only leak & no-supply log"
+    ],
+    "adminTitle": "Admin Mode",
+    "adminDesc": "Explore the plant-to-zone network, simulate valve or power outages, compare need-weighted tanker dispatch against nearest-first, and inspect repeated-failure risk.",
+    "adminPoints": [
+      "What-if outage & cascade propagation simulator",
+      "Need-weighted vs. nearest-first equity audit",
+      "25–27 Sep 2026 Ramnagra incident replay",
+      "Resilience heatmap & uncertainty inspector"
+    ],
+    "enterCitizen": "Open Citizen Mode",
+    "enterAdmin": "Open Admin Demo",
+    "statsHeading": "Loaded dataset snapshot",
+    "statPlants": "Treatment plants",
+    "statCapacity": "Total rated capacity",
+    "statTanksZones": "Overhead tanks & zones",
+    "statIncidents": "Public incident reports",
+    "statTankers": "Modeled tanker fleet",
+    "mldUnit": "MLD",
+    "infraHeading": "Grounded in real Jabalpur geography and sources",
+    "infraBody": "Jabalpur draws municipal supply through major plants including Ramnagra, Lalpur, Ranjhi, and Bhongadwar, alongside independent Cantonment Board pipelines in Sadar. AquaGrid combines dated local reporting with deterministic engineering models so residents and planners never have to guess.",
+    "scopeHeading": "Transparent scope & provenance",
+    "scopeItems": [
+      {
+        "title": "Dated public reports only",
+        "body": "Status labels reflect verified news reports and official notices with direct external links. A 'No Recent Report' state never means water is confirmed flowing."
+      },
+      {
+        "title": "Explicit synthetic modeling",
+        "body": "Where official tank volumes, zone populations, or tanker depot coordinates are unavailable, AquaGrid labels those modeling inputs clearly as SYNTHETIC."
+      },
+      {
+        "title": "No drinking-water safety claims",
+        "body": "AquaGrid provides quantity and disruption tracking only. Follow official municipal or health advisories regarding water treatment and potability."
+      }
+    ],
+    "heroPhotoCredit": "Gwarighat, Narmada River, Jabalpur · Photo: Hrithik thakur (CC BY-SA 4.0, Wikimedia Commons)",
+    "heroPhotoAlt": "Sunrise over Gwarighat on the Narmada River in Jabalpur",
+    "infraPhotoCredit": "Bargi Dam Reservoir, Jabalpur · Photo: Sandyadav080 (CC BY-SA 3.0, Wikimedia Commons)",
+    "infraPhotoAlt": "Bargi Dam reservoir water infrastructure near Jabalpur"
+  },
+  "map": {
+    "searchPlaceholder": "Search plant, tank, or locality (EN / हिन्दी)…",
+    "noSearchMatches": "No matching places found.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view to Jabalpur",
+    "toggleLines": "Dependency lines",
+    "toggleZones": "Service areas",
+    "toggleResilience": "Resilience layer",
+    "toggleReplay": "Sep 2026 Replay",
+    "toggleTable": "Table view",
+    "toggleMap": "Map view",
+    "legendTitle": "Status legend",
+    "approxDisclaimer": "Approximate service area (not official ward boundaries)",
+    "unlocatedButton": "Unlocated places",
+    "unlocatedTitle": "Unlocated Places",
+    "unlocatedDesc": "These places could not be resolved to Jabalpur coordinates and remain fully inspectable here.",
+    "depotUnlocated": "Tanker depot coordinates are unlocated (SYNTHETIC).",
+    "loadingMap": "Loading Jabalpur basemap…",
+    "fallbackBanner": "Basemap tiles or WebGL could not be initialized. Use the interactive table below to inspect every Jabalpur plant, tank, and zone.",
+    "openTable": "Open table fallback",
+    "dismiss": "Dismiss",
+    "nodeTypes": {
+      "plant": "Treatment Plant",
+      "tank": "Overhead Tank",
+      "zone": "Service Zone"
+    },
+    "inspector": {
+      "close": "Close details",
+      "supplyChain": "Upstream supply chain",
+      "unmappedPlant": "Unmapped upstream plant (Cantonment / Sadar)",
+      "whyAffected": "Why this area is affected",
+      "noActiveCascade": "No active simulated cascade path.",
+      "coordsApprox": "Approximate geocoded coordinates",
+      "coordsUnknown": "Coordinates unlocated (not plotted on map)",
+      "capacity": "Rated capacity",
+      "syntheticCapacity": "Tank capacity",
+      "population": "Estimated population",
+      "vulnerability": "Vulnerability weight",
+      "essentialService": "Essential service weight",
+      "latestIncident": "Latest public report",
+      "noIncident": "No public disruption incident recorded for this node.",
+      "expectedRestore": "Expected restore",
+      "forecastTitle": "Risk & confidence forecast",
+      "riskLabel": "Disruption risk",
+      "confidenceLabel": "Confidence",
+      "uncertaintyToggle": "Uncertainty inspector",
+      "resilienceTitle": "Resilience score",
+      "failures": "Recorded incidents",
+      "simulateFromHere": "Simulate outage from here",
+      "pinLocality": "Pin as my locality",
+      "pinnedLocality": "Pinned locality",
+      "downstreamTanks": "Downstream tanks",
+      "viewAlerts": "View in Alerts"
+    },
+    "replay": {
+      "heading": "Ramnagra Crisis Replay · 25–27 Sep 2026",
+      "close": "Exit replay",
+      "prev": "Previous step",
+      "next": "Next step",
+      "play": "Play replay",
+      "pause": "Pause replay",
+      "speed": "Playback speed",
+      "scrubber": "Crisis replay timeline",
+      "shortcutsHint": "Space play/pause · ←/→ step",
+      "affectedTanks": "Affected tanks",
+      "estPopulation": "Est. affected residents",
+      "recommendedSupply": "Preview tanker supply",
+      "steps": [
+        "25 Sep · Notice",
+        "26 Sep · Outage",
+        "27 Sep · 2nd Leak"
+      ]
+    },
+    "flow": {
+      "title": "Dependency line flow",
+      "normal": "Unreported link",
+      "disrupted": "Disrupted cascade",
+      "simulated": "Simulated cut"
+    },
+    "cascadeWave": {
+      "label": "Cascade wave",
+      "depth0": "Root",
+      "depth1": "Tanks",
+      "depth2": "Zones"
+    },
+    "table": {
+      "name": "Place",
+      "type": "Type",
+      "status": "Status",
+      "upstream": "Upstream link",
+      "coords": "Coordinates",
+      "resilience": "Resilience",
+      "located": "Approx.",
+      "unlocated": "Unlocated",
+      "inspect": "Inspect"
+    }
+  },
+  "alerts": {
+    "title": "Disruption Alerts & Area Status",
+    "subtitle": "Track active public disruption notices, check your locality's upstream source, and inspect forecast uncertainty.",
+    "pinLabel": "Select or pin your locality",
+    "allAreas": "Choose a locality…",
+    "clearPin": "Clear pin",
+    "pinnedHeading": "Your pinned locality",
+    "upstreamSource": "Upstream path",
+    "openOnMap": "Open on map",
+    "activeHeading": "Active & Unconfirmed Disruptions",
+    "activeEmpty": "No active disruptions reported within the last 72 hours. Absence of a report does not confirm live tap supply.",
+    "archivedHeading": "Archived History (>72 hours old)",
+    "archivedSubtitle": "Older public incidents retained for context and repeated-failure analysis.",
+    "affectedTanksCount": "affected tanks",
+    "cause": "Reported cause",
+    "started": "Started",
+    "expectedRestore": "Expected restore",
+    "notSpecified": "Not specified in report",
+    "forecastHeading": "Confidence-Labelled Forecast & Uncertainty Inspector",
+    "forecastSubtitle": "Risk estimates combine incident recency, repeat history, and synthetic structural weights.",
+    "riskLevels": {
+      "low": "Low risk",
+      "moderate": "Moderate risk",
+      "elevated": "Elevated risk",
+      "high": "High risk"
+    },
+    "confidenceLevels": {
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "low": "Low confidence"
+    },
+    "syntheticShare": "Synthetic inputs",
+    "uncertaintyReasons": "Uncertainty reasons",
+    "causes": {
+      "valve_repair": "Valve repair",
+      "pipeline_leak": "Pipeline leak",
+      "excavation_damage": "Road excavation damage",
+      "power_shutdown": "Power shutdown",
+      "drilling_damage": "Drilling damage"
+    }
+  },
+  "report": {
+    "title": "Report Leak or No Supply",
+    "subtitle": "Log a local water disruption note for personal tracking and community reference.",
+    "privacyTitle": "Local device storage only",
+    "privacyBody": "Reports submitted here are stored in this browser's localStorage on your device only (USER_ENTERED). This form is not connected to an official municipal or Cantonment helpline.",
+    "formHeading": "New local report",
+    "zoneLabel": "Locality / Zone",
+    "zonePlaceholder": "Select your locality…",
+    "categoryLabel": "Issue category",
+    "categories": {
+      "no_supply": "No supply",
+      "low_pressure": "Low pressure",
+      "pipeline_leak": "Pipeline leak",
+      "tanker_needed": "Tanker needed"
+    },
+    "severityLabel": "Severity (1–3)",
+    "severities": {
+      "1": "1 · Low",
+      "2": "2 · Moderate",
+      "3": "3 · High"
+    },
+    "noteLabel": "Details note (optional)",
+    "notePlaceholder": "e.g., Morning tap dry since 6:30 AM near main crossing…",
+    "charsLeft": "characters remaining",
+    "submit": "Save report locally",
+    "savedSuccess": "Report saved to this device.",
+    "listHeading": "Your saved reports",
+    "clearAll": "Clear all",
+    "emptyList": "No local reports saved on this device yet.",
+    "deleteReport": "Delete report",
+    "errors": {
+      "required": "Please select a locality.",
+      "unknown_zone": "Selected locality is invalid.",
+      "invalid_category": "Please choose an issue category.",
+      "invalid_severity": "Severity must be 1, 2, or 3.",
+      "too_long": "Note must be 500 characters or fewer."
+    }
+  },
+  "calculator": {
+    "title": "Household Water Calculator",
+    "subtitle": "Estimate emergency survival reserves for your household during a water disruption (15 L/person/day baseline).",
+    "inputsHeading": "Your household inputs",
+    "membersLabel": "Household members",
+    "outageHoursLabel": "Expected outage duration (hours)",
+    "storedLitresLabel": "Water currently stored (litres)",
+    "specialNeedsLabel": "Additional buffers",
+    "infants": "Infants (+5 L/day)",
+    "elderly": "Elderly (+3 L/day)",
+    "medical": "Medical needs (+7 L/day)",
+    "reset": "Reset defaults",
+    "resultsHeading": "Emergency reserve estimate",
+    "required": "Minimum required",
+    "stored": "Currently stored",
+    "safetyTarget": "Target with 15% buffer",
+    "hoursRemaining": "Estimated storage duration",
+    "hoursUnit": "hours",
+    "hourlyUse": "Est. hourly use",
+    "surplus": "Surplus above minimum",
+    "deficit": "Shortfall to cover",
+    "statuses": {
+      "sufficient_for_window": "Meets window estimate (incl. buffer)",
+      "tight": "Meets minimum, below 15% buffer",
+      "deficit": "Storage deficit for window"
+    },
+    "breakdownHeading": "Itemized requirement breakdown",
+    "drinking": "Drinking (3 L/person/day)",
+    "cooking": "Cooking (3 L/person/day)",
+    "hygiene": "Basic hygiene (9 L/person/day)",
+    "specialBuffer": "Special-needs buffer",
+    "tipsHeading": "Conservation & storage guidance"
+  },
+  "simulator": {
+    "title": "What-If Outage Simulator",
+    "subtitle": "Test plant degradation, tank failures, and pipeline cuts deterministically without altering real public incident records.",
+    "presetsHeading": "Quick presets",
+    "presetRamnagra": "Ramnagra 100% Outage",
+    "presetLalpur": "Lalpur-01 50% Cut",
+    "presetChaupati": "Chaupati Tank Offline",
+    "presetReset": "Reset scenario",
+    "plantsHeading": "Treatment plants",
+    "offline": "Offline",
+    "capacityPct": "Capacity",
+    "tanksHeading": "Overhead tanks",
+    "tankFilter": "Filter tanks…",
+    "paramsHeading": "Outage & tanker parameters",
+    "outageHours": "Outage duration (hours)",
+    "tankersAvailable": "Available tankers",
+    "tripsPerTanker": "Trips per tanker",
+    "targetRref": "Target R_ref (L/person)",
+    "resultsHeading": "Simulated cascade results",
+    "openAllocation": "Open in Tanker Allocation",
+    "kpiTanks": "Affected tanks",
+    "kpiZones": "Affected zones",
+    "kpiPop": "Est. affected residents",
+    "kpiLostMld": "Capacity lost (MLD)",
+    "noImpact": "No nodes are currently offline or degraded. Pick a preset or toggle a plant/tank to run a cascade simulation.",
+    "depthHeading": "Plant → Tank → Zone cascade breakdown",
+    "depth0": "Depth 0 · Root causes",
+    "depth1": "Depth 1 · Direct downstream",
+    "depth2": "Depth 2 · Secondary service zones",
+    "deficit": "Deficit",
+    "severity": "Severity",
+    "mapPreviewHeading": "Simulated impact map preview",
+    "unlocatedNote": "Note: unlocated tanks/zones are included in counts and breakdown above."
+  },
+  "allocation": {
+    "title": "Tanker Allocation & Fairness Audit",
+    "subtitle": "Compare need-weighted priority dispatch against a naive nearest-first baseline over the exact same tanker supply pool.",
+    "formulaLabel": "Priority formula",
+    "controlsHeading": "Dispatch pool parameters",
+    "tankers": "Active tankers",
+    "tripsPerTanker": "Trips / tanker",
+    "outageHours": "Outage hours",
+    "targetRref": "Target R_ref (L/person)",
+    "capDemand": "Cap at target demand",
+    "depotToggle": "Depot coords for Nearest-First",
+    "depotSeed": "Seed (Unlocated)",
+    "depotSample": "JMC Civic Center (Demo)",
+    "totalPool": "Total available pool",
+    "allocated": "Allocated",
+    "unmet": "Unmet demand",
+    "conservationOk": "Conservation verified (allocated ≤ supply)",
+    "scopeNote": "Using active simulator outage zones. Reset or toggle nodes in Simulator to adjust affected areas.",
+    "scopeFallback": "No simulator outage selected — modeling across all 26 Jabalpur zones.",
+    "viewToggle": {
+      "both": "Compare both",
+      "need_weighted": "Need-Weighted",
+      "nearest_first": "Nearest-First"
+    },
+    "equityHeading": "Equity Lens Scorecard",
+    "needWeighted": "Need-Weighted Priority",
+    "nearestFirst": "Nearest-First Baseline",
+    "delta": "Delta (NW − NF)",
+    "metrics": {
+      "gini": "Gini coefficient (0 = equal)",
+      "minLpp": "Min L / person",
+      "medianLpp": "Median L / person",
+      "meanLpp": "Mean L / person",
+      "maxLpp": "Max L / person",
+      "zoneCoverage": "Zone coverage",
+      "highVulnCoverage": "High-vulnerability coverage",
+      "essentialCoverage": "Essential-service coverage",
+      "unservedPop": "Unserved residents"
+    },
+    "insightsHeading": "Key equity findings",
+    "tableHeading": "Per-zone allocation & prior relief (R_i)",
+    "priorReliefHint": "Edit Prior Relief (L/person) directly to test how earlier deliveries reduce subsequent priority.",
+    "cols": {
+      "zone": "Zone",
+      "pop": "Pop.",
+      "vuln": "Vuln.",
+      "essential": "Ess.",
+      "distance": "Depot km",
+      "prior": "Prior L/p",
+      "trips": "Trips",
+      "litres": "Allocated L",
+      "lpp": "L / person"
+    },
+    "unlocated": "Unlocated",
+    "logHeading": "Trip-by-Trip Dispatch Audit Log",
+    "logShow": "Show audit log",
+    "logHide": "Hide audit log",
+    "logEmpty": "No trips dispatched with current supply parameters.",
+    "step": "Step",
+    "round": "Round",
+    "tanker": "Tanker",
+    "delivered": "Delivered",
+    "priorityChange": "Priority (before → after)",
+    "reliefChange": "R_i L/p (before → after)"
+  },
+  "analytics": {
+    "title": "Resilience & Provenance Analytics",
+    "subtitle": "Repeated-failure heatmap, single-point-of-failure exposure, and transparent data provenance audit.",
+    "avgTankScore": "Avg. tank resilience",
+    "avgZoneScore": "Avg. zone resilience",
+    "mostAffected": "Most repeated failures",
+    "unlocatedTotal": "Unlocated records",
+    "heatmapHeading": "Repeated-Failure Heatmap & Resilience Grid",
+    "nodeSwitch": {
+      "tanks": "Tanks",
+      "zones": "Zones"
+    },
+    "tierFilter": {
+      "all": "All tiers",
+      "critical": "Critical",
+      "high": "High",
+      "moderate": "Moderate",
+      "low": "Low"
+    },
+    "scoreLabel": "Score",
+    "failures": "Incidents",
+    "lastAffected": "Last report",
+    "never": "None recorded",
+    "spofWarning": "Single upstream plant",
+    "unmappedSource": "Unmapped source",
+    "showFactors": "Scoring factors",
+    "hideFactors": "Hide factors",
+    "noMatches": "No nodes match the selected tier filter.",
+    "auditHeading": "Data Provenance & Uncertainty Audit",
+    "auditSubtitle": "Exact record counts across loaded seed files and current local reports.",
+    "auditCols": {
+      "dataset": "Dataset",
+      "total": "Total",
+      "verified": "Verified Public",
+      "synthetic": "Synthetic",
+      "userEntered": "User Entered",
+      "unlocated": "Missing Coords"
+    },
+    "datasets": {
+      "plants": "Treatment plants",
+      "tanks": "Overhead tanks",
+      "zones": "Service zones",
+      "edges": "Network edges",
+      "incidents": "Public incidents",
+      "tankers": "Tanker fleet",
+      "reports": "Local citizen reports"
+    },
+    "riskSummaryHeading": "Zone forecast risk & confidence distribution"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "titleSignIn": "Sign in to AquaGrid",
+    "titleCreate": "Create an AquaGrid account",
+    "scopeNote": "Public water disruption viewing works without an account. Signing in will unlock saved Citizen/Admin session sync when Firebase Authentication is connected in Stage 5.",
+    "googleBtn": "Continue with Google",
+    "orDivider": "or continue with email",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least 6 characters",
+    "submitSignIn": "Sign In",
+    "submitCreate": "Create Account",
+    "demoBtn": "Continue in Demo Mode (No Login)",
+    "demoActiveNote": "You are currently browsing in Demo Mode (no login required).",
+    "shellNotice": "Authentication shell preview — live Firebase Auth connects in Stage 5. Continue in Demo Mode to explore all features.",
+    "errEmail": "Please enter a valid email address.",
+    "errPassword": "Password must be at least 6 characters.",
+    "close": "Close dialog"
+  },
+  "chat": {
+    "trigger": "Ask AquaGrid",
+    "title": "Ask AquaGrid",
+    "modeBadge": "Local Help Mode",
+    "subtitle": "Grounded in loaded Jabalpur incident data",
+    "close": "Close assistant",
+    "placeholder": "Ask about Jabalpur disruptions, Ramnagra, or tanker priority…",
+    "send": "Send",
+    "footnote": "Uses dated public reports and model data. Never confirms live tap availability or drinking-water safety.",
+    "welcome": "Ask about recent Jabalpur disruption reports, the 25–27 Sep 2026 Ramnagra outage, how need-weighted tanker priority works, or data provenance.",
+    "quickPrompts": [
+      "Why is Sadar supply unconfirmed?",
+      "What happened at Ramnagra in Sept 2026?",
+      "How are tankers prioritized?",
+      "How reliable is this data?"
+    ]
+  },
+  "pages": {
+    "citizenMap": {
+      "title": "Citizen Disruption Map",
+      "placeholder": ""
+    },
+    "citizenAlerts": {
+      "title": "Disruption Alerts",
+      "placeholder": ""
+    },
+    "citizenReport": {
+      "title": "Report Water Disruption",
+      "placeholder": ""
+    },
+    "citizenCalculator": {
+      "title": "Household Storage Calculator",
+      "placeholder": ""
+    },
+    "adminMap": {
+      "title": "Admin Network Map",
+      "placeholder": ""
+    },
+    "adminSimulator": {
+      "title": "Outage & Cascade Simulator",
+      "placeholder": ""
+    },
+    "adminAllocation": {
+      "title": "Tanker Allocation Planner",
+      "placeholder": ""
+    },
+    "adminAnalytics": {
+      "title": "Supply & Incident Analytics",
+      "placeholder": ""
+    }
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation",
+    "mapRegion": "Interactive Jabalpur water network map",
+    "decreaseMembers": "Decrease household members",
+    "increaseMembers": "Increase household members",
+    "decreaseHours": "Decrease outage hours",
+    "increaseHours": "Increase outage hours"
+  },
+  "empty": {
+    "mapSearchHint": "Try searching in English or Hindi, or browse all locations in the table view.",
+    "clearSearch": "Clear search",
+    "browseTable": "Browse all places",
+    "reportHint": "Log a dry tap, low pressure, or leak note using the form to keep a local record on this device.",
+    "reportCta": "Start a report",
+    "simulatorCtaHint": "Apply a one-click scenario to preview the staged Plant → Tank → Zone cascade wave:"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "body": "This view encountered an unexpected error. Your local reports and saved preferences are safe.",
+    "reload": "Reload view",
+    "goHome": "Return home"
+  },
+  "toasts": {
+    "reportSaved": "Local report saved on this device.",
+    "reportDeleted": "Local report deleted.",
+    "reportsCleared": "All local reports cleared.",
+    "presetApplied": "Simulator preset applied.",
+    "scenarioReset": "Simulator scenario reset.",
+    "demoEnabled": "Demo Mode active — no login required.",
+    "calcReset": "Calculator inputs reset to defaults.",
+    "allocationReset": "Allocation parameters and prior relief reset.",
+    "localityPinned": "Locality pinned for quick status checks.",
+    "localityUnpinned": "Pinned locality cleared.",
+    "dismiss": "Dismiss notification"
+  }
+}
