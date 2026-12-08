@@ -168,8 +168,8 @@ export function buildLocalHelpAnswer(
   return {
     text:
       language === 'hi'
-        ? `यह स्थानीय सहायता मोड है (चरण 5 में लाइव Claude API से जुड़ेगा)। वर्तमान डेटासेट में ${data.plants.length} संयंत्र (${totalMld} MLD, सत्यापित), ${data.tanks.length} टंकियाँ/क्षेत्र और ${data.incidents.length} सार्वजनिक घटना रिपोर्ट लोड हैं। आप सदर/चौपाटी स्थिति, सितंबर 2026 रमनगरा संकट, किसी विशेष मोहल्ले (जैसे मेडिकल या राइट टाउन), या टैंकर प्राथमिकता सूत्र के बारे में पूछ सकते हैं।`
-        : `I'm running in Local Help Mode (Stage 5 upgrades this drawer to grounded Claude API responses). Currently loaded: ${data.plants.length} treatment plants (${totalMld} MLD rated, VERIFIED_PUBLIC), ${data.tanks.length} overhead tanks/zones, and ${data.incidents.length} public incident reports. Try asking about Sadar/Chaupati, the Sept 2026 Ramnagra outage, a specific locality (like Medical or Wright Town), tanker priority, or data reliability.`,
+        ? `यह स्थानीय सहायता मोड है। वर्तमान डेटासेट में ${data.plants.length} संयंत्र (${totalMld} MLD, सत्यापित), ${data.tanks.length} टंकियाँ/क्षेत्र और ${data.incidents.length} सार्वजनिक घटना रिपोर्ट लोड हैं। आप सदर/चौपाटी स्थिति, सितंबर 2026 रमनगरा संकट, किसी विशेष मोहल्ले (जैसे मेडिकल या राइट टाउन), या टैंकर प्राथमिकता सूत्र के बारे में पूछ सकते हैं।`
+        : `I'm running in Local Help Mode. Currently loaded: ${data.plants.length} treatment plants (${totalMld} MLD rated, VERIFIED_PUBLIC), ${data.tanks.length} overhead tanks/zones, and ${data.incidents.length} public incident reports. Try asking about Sadar/Chaupati, the Sept 2026 Ramnagra outage, a specific locality (like Medical or Wright Town), tanker priority, or data reliability.`,
     provenances: ['VERIFIED_PUBLIC', 'SYNTHETIC'],
     sources: [],
   };

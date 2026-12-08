@@ -32,6 +32,8 @@ export function ChatDrawer() {
   const t = getDictionary(language);
 
   const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const listRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
@@ -48,26 +50,41 @@ export function ChatDrawer() {
     }
   }, [messages, chatOpen]);
 
-  const submitQuery = (raw: string) => {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
+  const submitQuery = async (raw: string) => {
+    const trimmed = raw.trim().slice(0, 1000);
+    if (!trimmed || busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
     const nowIso = referenceNowIso ?? new Date().toISOString();
-    const answer = buildLocalHelpAnswer(trimmed, data, language, nowIso);
-    seqRef.current += 1;
-    const idBase = seqRef.current;
-
-    setMessages((prev) => [
-      ...prev,
-      { id: `u-${idBase}`, sender: 'user', text: trimmed },
-      {
-        id: `a-${idBase}`,
-        sender: 'assistant',
-        text: answer.text,
-        provenances: answer.provenances,
-        sources: answer.sources,
-      },
-    ]);
+    const fallback = buildLocalHelpAnswer(trimmed, data, language, nowIso);
+    const idBase = ++seqRef.current;
+    setMessages(prev => [...prev, { id: `u-${idBase}`, sender: 'user', text: trimmed }]);
     setInput('');
+    let answer: ChatMessage = {
+      id: `a-${idBase}`, sender: 'assistant',
+      text: (language === 'hi' ? '[स्थानीय सहायता] ' : '[Local help] ') + fallback.text,
+      provenances: fallback.provenances, sources: fallback.sources,
+    };
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: trimmed, language }),
+        signal: AbortSignal.timeout(22000),
+      });
+      if (!response.ok) throw new Error('Assistant unavailable');
+      const result = await response.json();
+      if (typeof result.text !== 'string' || !result.text.trim()) throw new Error('Empty reply');
+      answer = {
+        id: `a-${idBase}`, sender: 'assistant',
+        text: (language === 'hi' ? '[AI उत्तर] ' : '[AI answer] ') + result.text,
+      };
+    } catch {
+      // Preserve deterministic, sourced local help if the provider is unavailable.
+    } finally {
+      setMessages(prev => [...prev, answer]);
+      busyRef.current = false;
+      setBusy(false);
+    }
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -134,7 +151,7 @@ export function ChatDrawer() {
                   <MessageCircle className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
                   <h2 className="text-sm font-semibold text-text truncate">{t.chat.title}</h2>
                   <span className="rounded-md border border-hairline bg-bg px-1.5 py-0.5 text-[10px] font-medium text-text-secondary whitespace-nowrap">
-                    {t.chat.modeBadge}
+                    {language === 'hi' ? 'AI / स्थानीय सहायता' : 'AI / Local help'}
                   </span>
                 </div>
                 <p className="mt-0.5 text-[11px] text-text-secondary truncate">
@@ -217,6 +234,7 @@ export function ChatDrawer() {
                   </div>
                 </motion.div>
               ))}
+              {busy && <p role="status" className="text-xs text-text-secondary">{language === 'hi' ? 'उत्तर तैयार हो रहा है…' : 'Preparing answer…'}</p>}
             </div>
 
             {/* Persistent quick prompts after first turn */}
@@ -243,6 +261,8 @@ export function ChatDrawer() {
               <input
                 type="text"
                 value={input}
+                maxLength={1000}
+                disabled={busy}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t.chat.placeholder}
                 aria-label={t.chat.placeholder}
@@ -252,7 +272,7 @@ export function ChatDrawer() {
                 type="submit"
                 variant="primary"
                 size="icon"
-                disabled={!input.trim()}
+                disabled={busy || !input.trim()}
                 aria-label={t.chat.send}
                 className="h-9 w-9"
               >
